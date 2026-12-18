@@ -110,7 +110,7 @@
           {
             "name": "cap_at_benchmark_use_then",
             "type": "number",
-            "description": "Cap level in pounds a year including VAT at the licence benchmark use in force at the time (single-rate electricity 3.1 MWh and gas 12 MWh to December 2025, 2.7 and 11.5 in January-June 2026, 2.5 and 9.5 from July 2026). Not the figures Ofgem announced at the time, which used its typical use (2,900 and 12,000 kWh until September 2023, 2,700 and 11,500 from October 2023)."
+            "description": "Cap level in pounds a year including VAT at the licence benchmark use in force at the time (single-rate electricity 3.1 MWh and gas 12 MWh to December 2025, 2.7 and 11.5 in January-June 2026, 2.5 and 9.5 from July 2026). Matches the caps Ofgem announced in 2019-20 and from January 2026 (apart from levelisation since April 2024), but not from October 2020 to December 2025, when Ofgem quoted its lower typical use (2,900 and 12,000 kWh, then 2,700 and 11,500 from October 2023)."
           }
         ],
         "primaryKey": [

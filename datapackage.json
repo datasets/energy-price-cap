@@ -1,0 +1,173 @@
+{
+  "name": "energy-price-cap",
+  "title": "Great Britain Energy Price Cap Since 2017",
+  "description": "Ofgem's energy price cap for a typical household paying by direct debit rises 26% in January 2027, from £1,715 to £2,158 a year, the highest since spring 2023. The default tariff cap for electricity, gas and dual fuel, by payment method, for every cap period from April 2017 to March 2027, at today's typical use and at the benchmark use of the time, from Ofgem's cap model.",
+  "status": "enriched",
+  "version": "2026.11.0",
+  "keywords": [
+    "energy price cap",
+    "Ofgem price cap",
+    "default tariff cap",
+    "UK energy bills",
+    "price cap January 2027",
+    "dual fuel price cap",
+    "standing charges",
+    "energy price cap history",
+    "Great Britain gas and electricity prices",
+    "prepayment price cap"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0. Ofgem: \"You may use Crown copyright information (not including logos) free of charge in any format or medium, under the terms of the Open Government Licence.\"",
+      "path": "https://www.ofgem.gov.uk/copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ofgem, Energy price cap (default tariff cap) level model, v1.32 (25 November 2026), sheets 1b and 1c",
+      "path": "https://www.ofgem.gov.uk/sites/default/files/2026-11/default-tariff-cap-level.xlsx"
+    },
+    {
+      "title": "Ofgem, Energy price cap",
+      "path": "https://www.ofgem.gov.uk/energy-price-cap"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "price-cap",
+      "path": "data/price-cap.csv",
+      "title": "Default tariff cap by payment method, fuel and consumption, per cap period",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "payment_method",
+            "type": "string",
+            "description": "Payment method: direct debit and other (Ofgem's \"other payment method\"), standard credit (paying on receipt of a bill) or prepayment.",
+            "constraints": {
+              "enum": [
+                "direct debit and other",
+                "standard credit",
+                "prepayment"
+              ]
+            }
+          },
+          {
+            "name": "fuel",
+            "type": "string",
+            "description": "Electricity on a single-rate meter, electricity on a multi-register (e.g. Economy 7) meter, gas, or dual fuel (single-rate electricity plus gas).",
+            "constraints": {
+              "enum": [
+                "electricity (single rate)",
+                "electricity (multi-register)",
+                "gas",
+                "dual fuel"
+              ]
+            }
+          },
+          {
+            "name": "consumption",
+            "type": "string",
+            "description": "typical (at a benchmark annual use) or nil (no use: the standing charge alone).",
+            "constraints": {
+              "enum": [
+                "typical",
+                "nil"
+              ]
+            }
+          },
+          {
+            "name": "period_start",
+            "type": "date",
+            "description": "First day of the cap period."
+          },
+          {
+            "name": "period_end",
+            "type": "date",
+            "description": "Last day of the cap period."
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Cap period as Ofgem labels it."
+          },
+          {
+            "name": "cap_at_current_typical_use",
+            "type": "number",
+            "description": "Cap in pounds a year including VAT, average across GB regions, at today's typical use (2.5 MWh single-rate electricity, 3.4 MWh multi-register, 9.5 MWh gas), so periods compare like for like."
+          },
+          {
+            "name": "cap_at_benchmark_use_then",
+            "type": "number",
+            "description": "Cap in pounds a year including VAT at the benchmark use in force at the time (single-rate electricity 3.1 MWh and gas 12 MWh to December 2025, 2.7 and 11.5 in January-June 2026, 2.5 and 9.5 from July 2026)."
+          }
+        ],
+        "primaryKey": [
+          "payment_method",
+          "fuel",
+          "consumption",
+          "period_start"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "typical-cap",
+      "title": "The price cap for a typical household rises 26% in January 2027, to £2,158 a year",
+      "description": "Energy price cap for a typical dual-fuel household paying by direct debit, pounds a year including VAT, at today's typical use, each cap period from April 2017 to March 2027.",
+      "resourceName": "price-cap",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 56,
+        "dateFields": [
+          "period_start"
+        ],
+        "x": {
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            4000
+          ],
+          "label": "Price cap (£ a year)"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "period_start",
+            "y": "cap_at_current_typical_use",
+            "stroke": "#111827",
+            "curve": "step-after",
+            "sort": "period_start",
+            "tip": true,
+            "filter": [
+              {
+                "field": "payment_method",
+                "eq": "direct debit and other"
+              },
+              {
+                "field": "fuel",
+                "eq": "dual fuel"
+              },
+              {
+                "field": "consumption",
+                "eq": "typical"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
